@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painéis CMYK</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2a2d3a;
+      --accent: #6c63ff;
+      --text: #e8eaf0;
+      --muted: #7b7f96;
+      --radius: 16px;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 48px 32px 24px;
+      text-align: center;
+    }
+    .logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .logo-dots { display: flex; gap: 5px; }
+    .logo-dots span { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-c { background: #00bcd4; }
+    .dot-m { background: #e91e63; }
+    .dot-y { background: #ffeb3b; }
+    .dot-k { background: #fff; }
+    header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; }
+    header p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+    main { flex: 1; padding: 32px; max-width: 1000px; width: 100%; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--accent));
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--card-accent, var(--accent)); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .card:hover::before { opacity: 1; }
+    .card-icon { width: 48px; height: 48px; border-radius: 12px; background: color-mix(in srgb, var(--card-accent, var(--accent)) 15%, transparent); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .card-name { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+    .card-repo { font-size: 0.78rem; color: var(--muted); font-family: 'Courier New', monospace; }
+    .card-arrow { margin-top: auto; font-size: 0.85rem; color: var(--card-accent, var(--accent)); display: flex; align-items: center; gap: 6px; opacity: 0; transition: opacity 0.18s ease; }
+    .card:hover .card-arrow { opacity: 1; }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-dots">
+      <span class="dot-c"></span><span class="dot-m"></span><span class="dot-y"></span><span class="dot-k"></span>
+    </div>
+    <span style="font-weight:700;font-size:1.1rem;letter-spacing:2px;">CMYK</span>
+  </div>
+  <h1>Painéis</h1>
+  <p>Selecione um painel para abrir</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" href="https://jpsouzaesteves-cmyk.github.io/painel-comercial-duaco/" target="_blank" style="--card-accent:#6c63ff;">
+      <div class="card-icon">📊</div>
+      <div class="card-name">Painel Comercial Duaco</div>
+      <div class="card-repo">painel-comercial-duaco</div>
+      <div class="card-arrow">Abrir painel →</div>
+    </a>
+    <a class="card" href="https://jpsouzaesteves-cmyk.github.io/arquivamento-geral/" target="_blank" style="--card-accent:#00bcd4;">
+      <div class="card-icon">🗂️</div>
+      <div class="card-name">Arquivamento Geral</div>
+      <div class="card-repo">arquivamento-geral</div>
+      <div class="card-arrow">Abrir painel →</div>
+    </a>
+    <a class="card" href="https://jpsouzaesteves-cmyk.github.io/planilha-de-arquivamento/" target="_blank" style="--card-accent:#ffeb3b;">
+      <div class="card-icon">📋</div>
+      <div class="card-name">Planilha de Arquivamento</div>
+      <div class="card-repo">planilha-de-arquivamento</div>
+      <div class="card-arrow">Abrir painel →</div>
+    </a>
+  </div>
+</main>
+<footer>
+  <a href="https://github.com/jpsouzaesteves-cmyk" target="_blank">github.com/jpsouzaesteves-cmyk</a>
+</footer>
+</body>
+</html>
